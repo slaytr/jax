@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fetchedAt": "2026-12-02T08:00:23.827Z",
+  "fetchedAt": "2026-12-02T09:03:49.526Z",
   "trackingSince": "2026-08-23T00:50:21.000Z",
   "group": {
     "name": "Jax",
@@ -8,25 +8,16 @@
     "hiscoresUrl": "https://rs.runescape.com/hiscores/group-ironman/competitive/2?name=Jax"
   },
   "groupRank": {
-    "rank": 372,
+    "rank": 373,
     "name": "Jax",
     "totalLevel": 10989,
-    "totalXp": 939396601,
+    "totalXp": 939822745,
     "size": 5,
     "founder": false,
     "id": 447161,
     "competitive": true,
     "totalGroups": 2102,
     "rivals": [
-      {
-        "rank": 369,
-        "name": "Heroes+of+the+Storm",
-        "totalLevel": 11008,
-        "totalXp": 921097157,
-        "size": 5,
-        "founder": true,
-        "isUs": false
-      },
       {
         "rank": 370,
         "name": "jorkin our penits",
@@ -38,6 +29,15 @@
       },
       {
         "rank": 371,
+        "name": "monochromosomes",
+        "totalLevel": 10990,
+        "totalXp": 1649425689,
+        "size": 5,
+        "founder": false,
+        "isUs": false
+      },
+      {
+        "rank": 372,
         "name": "2 chin 2 chompa",
         "totalLevel": 10989,
         "totalXp": 1974274393,
@@ -46,22 +46,13 @@
         "isUs": false
       },
       {
-        "rank": 372,
+        "rank": 373,
         "name": "Jax",
         "totalLevel": 10989,
-        "totalXp": 939396601,
+        "totalXp": 939822745,
         "size": 5,
         "founder": false,
         "isUs": true
-      },
-      {
-        "rank": 373,
-        "name": "monochromosomes",
-        "totalLevel": 10988,
-        "totalXp": 1648164721,
-        "size": 5,
-        "founder": false,
-        "isUs": false
       },
       {
         "rank": 374,
@@ -80,12 +71,21 @@
         "size": 5,
         "founder": false,
         "isUs": false
+      },
+      {
+        "rank": 376,
+        "name": "nocturnal emission",
+        "totalLevel": 10978,
+        "totalXp": 1559544208,
+        "size": 5,
+        "founder": false,
+        "isUs": false
       }
     ],
     "sourceUrl": "https://rs.runescape.com/hiscores/group-ironman/competitive/2?name=Jax",
     "stale": false,
     "error": null,
-    "checkedAt": "2026-12-02T08:00:29.886Z"
+    "checkedAt": "2026-12-02T09:03:55.496Z"
   },
   "players": [
     {
@@ -97,7 +97,7 @@
       "total": {
         "level": 2609,
         "xp": 263206932,
-        "rank": 213415
+        "rank": 213435
       },
       "questPoints": 0,
       "questsComplete": 0,
@@ -109,181 +109,181 @@
           "id": 0,
           "level": 2609,
           "xp": 263206932,
-          "rank": 213415
+          "rank": 213435
         },
         {
           "id": 1,
           "level": 87,
           "xp": 4036295,
-          "rank": 354067
+          "rank": 354096
         },
         {
           "id": 2,
           "level": 85,
           "xp": 3533922,
-          "rank": 376360
+          "rank": 376390
         },
         {
           "id": 3,
           "level": 85,
           "xp": 3274859,
-          "rank": 399526
+          "rank": 399559
         },
         {
           "id": 4,
           "level": 97,
           "xp": 10928184,
-          "rank": 306162
+          "rank": 306191
         },
         {
           "id": 5,
           "level": 99,
           "xp": 13593178,
-          "rank": 209085
+          "rank": 209104
         },
         {
           "id": 6,
           "level": 92,
           "xp": 6797055,
-          "rank": 306042
+          "rank": 306070
         },
         {
           "id": 7,
           "level": 90,
           "xp": 5539584,
-          "rank": 346948
+          "rank": 346979
         },
         {
           "id": 8,
           "level": 75,
           "xp": 1239065,
-          "rank": 415934
+          "rank": 415962
         },
         {
           "id": 9,
           "level": 85,
           "xp": 3289062,
-          "rank": 349477
+          "rank": 349502
         },
         {
           "id": 10,
           "level": 94,
           "xp": 8125428,
-          "rank": 258057
+          "rank": 258078
         },
         {
           "id": 11,
           "level": 92,
           "xp": 6647590,
-          "rank": 250339
+          "rank": 250360
         },
         {
           "id": 12,
           "level": 96,
           "xp": 10494691,
-          "rank": 259491
+          "rank": 259514
         },
         {
           "id": 13,
           "level": 100,
           "xp": 14532494,
-          "rank": 146506
+          "rank": 146515
         },
         {
           "id": 14,
           "level": 80,
           "xp": 2107569,
-          "rank": 381472
+          "rank": 381510
         },
         {
           "id": 15,
           "level": 87,
           "xp": 3993741,
-          "rank": 300461
+          "rank": 300487
         },
         {
           "id": 16,
           "level": 87,
           "xp": 4363800,
-          "rank": 308807
+          "rank": 308835
         },
         {
           "id": 17,
           "level": 86,
           "xp": 3646142,
-          "rank": 269186
+          "rank": 269208
         },
         {
           "id": 18,
           "level": 115,
           "xp": 66335869,
-          "rank": 77788
+          "rank": 77795
         },
         {
           "id": 19,
           "level": 91,
           "xp": 6202911,
-          "rank": 264581
+          "rank": 264606
         },
         {
           "id": 20,
           "level": 87,
           "xp": 3992176,
-          "rank": 241075
+          "rank": 241098
         },
         {
           "id": 21,
           "level": 70,
           "xp": 746134,
-          "rank": 337122
+          "rank": 337148
         },
         {
           "id": 22,
           "level": 100,
           "xp": 14434130,
-          "rank": 131030
+          "rank": 131035
         },
         {
           "id": 23,
           "level": 86,
           "xp": 3631891,
-          "rank": 253456
+          "rank": 253479
         },
         {
           "id": 24,
           "level": 80,
           "xp": 2178913,
-          "rank": 295814
+          "rank": 295841
         },
         {
           "id": 25,
           "level": 100,
           "xp": 14562773,
-          "rank": 164573
+          "rank": 164588
         },
         {
           "id": 26,
           "level": 99,
           "xp": 14213184,
-          "rank": 133837
+          "rank": 133845
         },
         {
           "id": 27,
           "level": 87,
           "xp": 21173784,
-          "rank": 204831
+          "rank": 204854
         },
         {
           "id": 28,
           "level": 87,
           "xp": 4147785,
-          "rank": 204143
+          "rank": 204162
         },
         {
           "id": 29,
           "level": 90,
           "xp": 5444723,
-          "rank": 178256
+          "rank": 178272
         }
       ],
       "activities": [
@@ -295,17 +295,17 @@
         {
           "name": "CFP: 5 game average",
           "score": 50,
-          "rank": 59868
+          "rank": 59872
         },
         {
           "name": "RuneScore",
           "score": 7610,
-          "rank": 161678
+          "rank": 161696
         },
         {
           "name": "Clue Scrolls (easy)",
           "score": 3,
-          "rank": 169237
+          "rank": 169256
         }
       ]
     },
@@ -318,7 +318,7 @@
       "total": {
         "level": 1629,
         "xp": 40340904,
-        "rank": 478822
+        "rank": 478861
       },
       "questPoints": 0,
       "questsComplete": 0,
@@ -330,163 +330,163 @@
           "id": 0,
           "level": 1629,
           "xp": 40340904,
-          "rank": 478822
+          "rank": 478861
         },
         {
           "id": 1,
           "level": 54,
           "xp": 160519,
-          "rank": 772392
+          "rank": 772443
         },
         {
           "id": 2,
           "level": 65,
           "xp": 462082,
-          "rank": 627608
+          "rank": 627650
         },
         {
           "id": 3,
           "level": 56,
           "xp": 196883,
-          "rank": 776243
+          "rank": 776291
         },
         {
           "id": 4,
           "level": 61,
           "xp": 331012,
-          "rank": 732826
+          "rank": 732873
         },
         {
           "id": 5,
           "level": 46,
           "xp": 70150,
-          "rank": 750653
+          "rank": 750700
         },
         {
           "id": 6,
           "level": 54,
           "xp": 154342,
-          "rank": 573930
+          "rank": 573970
         },
         {
           "id": 7,
           "level": 51,
           "xp": 113489,
-          "rank": 767784
+          "rank": 767838
         },
         {
           "id": 8,
           "level": 56,
           "xp": 199031,
-          "rank": 666377
+          "rank": 666423
         },
         {
           "id": 9,
           "level": 100,
           "xp": 14842886,
-          "rank": 153440
+          "rank": 153450
         },
         {
           "id": 10,
           "level": 31,
           "xp": 15349,
-          "rank": 790612
+          "rank": 790663
         },
         {
           "id": 11,
           "level": 53,
           "xp": 142516,
-          "rank": 723121
+          "rank": 723168
         },
         {
           "id": 12,
           "level": 100,
           "xp": 14402486,
-          "rank": 160282
+          "rank": 160295
         },
         {
           "id": 13,
           "level": 65,
           "xp": 478220,
-          "rank": 504666
+          "rank": 504708
         },
         {
           "id": 14,
           "level": 60,
           "xp": 290543,
-          "rank": 590897
+          "rank": 590940
         },
         {
           "id": 15,
           "level": 68,
           "xp": 609306,
-          "rank": 530818
+          "rank": 530865
         },
         {
           "id": 16,
           "level": 55,
           "xp": 169329,
-          "rank": 484622
+          "rank": 484662
         },
         {
           "id": 17,
           "level": 52,
           "xp": 132638,
-          "rank": 534107
+          "rank": 534152
         },
         {
           "id": 18,
           "level": 78,
           "xp": 1664871,
-          "rank": 302790
+          "rank": 302821
         },
         {
           "id": 19,
           "level": 43,
           "xp": 54602,
-          "rank": 596073
+          "rank": 596115
         },
         {
           "id": 20,
           "level": 50,
           "xp": 102924,
-          "rank": 455723
+          "rank": 455762
         },
         {
           "id": 21,
           "level": 22,
           "xp": 6194,
-          "rank": 822772
+          "rank": 822834
         },
         {
           "id": 22,
           "level": 52,
           "xp": 126733,
-          "rank": 487203
+          "rank": 487243
         },
         {
           "id": 23,
           "level": 72,
           "xp": 959214,
-          "rank": 370711
+          "rank": 370745
         },
         {
           "id": 24,
           "level": 33,
           "xp": 19531,
-          "rank": 538738
+          "rank": 538777
         },
         {
           "id": 25,
           "level": 79,
           "xp": 1931029,
-          "rank": 326445
+          "rank": 326473
         },
         {
           "id": 26,
           "level": 81,
           "xp": 2280247,
-          "rank": 297280
+          "rank": 297309
         },
         {
           "id": 27,
@@ -498,20 +498,20 @@
           "id": 28,
           "level": 27,
           "xp": 10354,
-          "rank": 399714
+          "rank": 399748
         },
         {
           "id": 29,
           "level": 64,
           "xp": 414424,
-          "rank": 235546
+          "rank": 235568
         }
       ],
       "activities": [
         {
           "name": "RuneScore",
           "score": 2240,
-          "rank": 413038
+          "rank": 413073
         }
       ]
     },
@@ -523,8 +523,8 @@
       "error": null,
       "total": {
         "level": 2345,
-        "xp": 251769196,
-        "rank": 277500
+        "xp": 252195340,
+        "rank": 277521
       },
       "questPoints": 0,
       "questsComplete": 0,
@@ -535,182 +535,182 @@
         {
           "id": 0,
           "level": 2345,
-          "xp": 251769196,
-          "rank": 277500
+          "xp": 252195340,
+          "rank": 277521
         },
         {
           "id": 1,
           "level": 99,
           "xp": 13181757,
-          "rank": 225319
+          "rank": 225340
         },
         {
           "id": 2,
           "level": 99,
           "xp": 13181881,
-          "rank": 247731
+          "rank": 247753
         },
         {
           "id": 3,
           "level": 99,
           "xp": 13182072,
-          "rank": 243306
+          "rank": 243325
         },
         {
           "id": 4,
           "level": 99,
           "xp": 16217522,
-          "rank": 253037
+          "rank": 253060
         },
         {
           "id": 5,
           "level": 63,
           "xp": 371093,
-          "rank": 574926
+          "rank": 574965
         },
         {
           "id": 6,
           "level": 61,
           "xp": 313307,
-          "rank": 502770
+          "rank": 502803
         },
         {
           "id": 7,
           "level": 94,
           "xp": 8587847,
-          "rank": 307812
+          "rank": 307833
         },
         {
           "id": 8,
           "level": 65,
           "xp": 468089,
-          "rank": 544577
+          "rank": 544617
         },
         {
           "id": 9,
           "level": 85,
           "xp": 3392422,
-          "rank": 344748
+          "rank": 344773
         },
         {
           "id": 10,
           "level": 76,
           "xp": 1455672,
-          "rank": 412050
+          "rank": 412081
         },
         {
           "id": 11,
           "level": 93,
           "xp": 7818154,
-          "rank": 240605
+          "rank": 240628
         },
         {
           "id": 12,
           "level": 80,
           "xp": 2131841,
-          "rank": 370589
+          "rank": 370619
         },
         {
           "id": 13,
           "level": 92,
           "xp": 6553402,
-          "rank": 248746
+          "rank": 248769
         },
         {
           "id": 14,
           "level": 91,
           "xp": 6369627,
-          "rank": 270953
+          "rank": 270975
         },
         {
           "id": 15,
           "level": 98,
           "xp": 12735241,
-          "rank": 233790
+          "rank": 233811
         },
         {
           "id": 16,
           "level": 42,
           "xp": 48759,
-          "rank": 573292
+          "rank": 573333
         },
         {
           "id": 17,
           "level": 70,
           "xp": 746285,
-          "rank": 403330
+          "rank": 403362
         },
         {
           "id": 18,
           "level": 112,
-          "xp": 48273025,
-          "rank": 88108
+          "xp": 48699169,
+          "rank": 87855
         },
         {
           "id": 19,
           "level": 69,
           "xp": 686315,
-          "rank": 418525
+          "rank": 418559
         },
         {
           "id": 20,
           "level": 35,
           "xp": 23382,
-          "rank": 537710
+          "rank": 537754
         },
         {
           "id": 21,
           "level": 28,
           "xp": 11938,
-          "rank": 759352
+          "rank": 759413
         },
         {
           "id": 22,
           "level": 62,
           "xp": 356587,
-          "rank": 410025
+          "rank": 410058
         },
         {
           "id": 23,
           "level": 79,
           "xp": 1946143,
-          "rank": 305452
+          "rank": 305484
         },
         {
           "id": 24,
           "level": 74,
           "xp": 1111586,
-          "rank": 349071
+          "rank": 349102
         },
         {
           "id": 25,
           "level": 93,
           "xp": 7603379,
-          "rank": 220784
+          "rank": 220806
         },
         {
           "id": 26,
           "level": 96,
           "xp": 10132411,
-          "rank": 201578
+          "rank": 201597
         },
         {
           "id": 27,
           "level": 112,
           "xp": 61877689,
-          "rank": 142904
+          "rank": 142919
         },
         {
           "id": 28,
           "level": 96,
           "xp": 10196156,
-          "rank": 178272
+          "rank": 178290
         },
         {
           "id": 29,
           "level": 83,
           "xp": 2795614,
-          "rank": 192041
+          "rank": 192060
         }
       ],
       "activities": [
@@ -722,7 +722,7 @@
         {
           "name": "RuneScore",
           "score": 5570,
-          "rank": 213300
+          "rank": 213323
         }
       ]
     },
@@ -735,7 +735,7 @@
       "total": {
         "level": 1990,
         "xp": 80985533,
-        "rank": 371428
+        "rank": 371459
       },
       "questPoints": 0,
       "questsComplete": 0,
@@ -747,163 +747,163 @@
           "id": 0,
           "level": 1990,
           "xp": 80985533,
-          "rank": 371428
+          "rank": 371459
         },
         {
           "id": 1,
           "level": 94,
           "xp": 8171679,
-          "rank": 286194
+          "rank": 286217
         },
         {
           "id": 2,
           "level": 99,
           "xp": 13044068,
-          "rank": 275479
+          "rank": 275507
         },
         {
           "id": 3,
           "level": 94,
           "xp": 8179287,
-          "rank": 302684
+          "rank": 302709
         },
         {
           "id": 4,
           "level": 99,
           "xp": 13309253,
-          "rank": 285313
+          "rank": 285338
         },
         {
           "id": 5,
           "level": 80,
           "xp": 2065761,
-          "rank": 399888
+          "rank": 399917
         },
         {
           "id": 6,
           "level": 80,
           "xp": 2009672,
-          "rank": 363447
+          "rank": 363477
         },
         {
           "id": 7,
           "level": 80,
           "xp": 2060475,
-          "rank": 441725
+          "rank": 441760
         },
         {
           "id": 8,
           "level": 57,
           "xp": 217932,
-          "rank": 652617
+          "rank": 652662
         },
         {
           "id": 9,
           "level": 64,
           "xp": 437259,
-          "rank": 651629
+          "rank": 651673
         },
         {
           "id": 10,
           "level": 34,
           "xp": 20804,
-          "rank": 768980
+          "rank": 769032
         },
         {
           "id": 11,
           "level": 55,
           "xp": 170526,
-          "rank": 691302
+          "rank": 691349
         },
         {
           "id": 12,
           "level": 68,
           "xp": 618074,
-          "rank": 503553
+          "rank": 503592
         },
         {
           "id": 13,
           "level": 61,
           "xp": 310921,
-          "rank": 559556
+          "rank": 559598
         },
         {
           "id": 14,
           "level": 65,
           "xp": 466233,
-          "rank": 537370
+          "rank": 537412
         },
         {
           "id": 15,
           "level": 70,
           "xp": 801161,
-          "rank": 491945
+          "rank": 491985
         },
         {
           "id": 16,
           "level": 57,
           "xp": 204041,
-          "rank": 474355
+          "rank": 474392
         },
         {
           "id": 17,
           "level": 70,
           "xp": 741043,
-          "rank": 405158
+          "rank": 405190
         },
         {
           "id": 18,
           "level": 88,
           "xp": 4675412,
-          "rank": 253264
+          "rank": 253289
         },
         {
           "id": 19,
           "level": 68,
           "xp": 629463,
-          "rank": 424160
+          "rank": 424193
         },
         {
           "id": 20,
           "level": 63,
           "xp": 370591,
-          "rank": 376285
+          "rank": 376318
         },
         {
           "id": 21,
           "level": 61,
           "xp": 308602,
-          "rank": 413602
+          "rank": 413636
         },
         {
           "id": 22,
           "level": 55,
           "xp": 169973,
-          "rank": 463481
+          "rank": 463519
         },
         {
           "id": 23,
           "level": 71,
           "xp": 879453,
-          "rank": 377477
+          "rank": 377512
         },
         {
           "id": 24,
           "level": 71,
           "xp": 822060,
-          "rank": 363173
+          "rank": 363206
         },
         {
           "id": 25,
           "level": 75,
           "xp": 1247175,
-          "rank": 366318
+          "rank": 366350
         },
         {
           "id": 26,
           "level": 44,
           "xp": 56512,
-          "rank": 467541
+          "rank": 467580
         },
         {
           "id": 27,
@@ -915,13 +915,13 @@
           "id": 28,
           "level": 64,
           "xp": 415599,
-          "rank": 271583
+          "rank": 271606
         },
         {
           "id": 29,
           "level": 102,
           "xp": 18582504,
-          "rank": 129547
+          "rank": 129558
         }
       ],
       "activities": [
@@ -938,7 +938,7 @@
         {
           "name": "RuneScore",
           "score": 3990,
-          "rank": 275243
+          "rank": 275266
         }
       ]
     },
@@ -951,7 +951,7 @@
       "total": {
         "level": 2416,
         "xp": 303174245,
-        "rank": 259651
+        "rank": 259672
       },
       "questPoints": 0,
       "questsComplete": 0,
@@ -963,109 +963,109 @@
           "id": 0,
           "level": 2416,
           "xp": 303174245,
-          "rank": 259651
+          "rank": 259672
         },
         {
           "id": 1,
           "level": 81,
           "xp": 2230260,
-          "rank": 413390
+          "rank": 413424
         },
         {
           "id": 2,
           "level": 85,
           "xp": 3259112,
-          "rank": 388670
+          "rank": 388702
         },
         {
           "id": 3,
           "level": 81,
           "xp": 2271171,
-          "rank": 439863
+          "rank": 439899
         },
         {
           "id": 4,
           "level": 93,
           "xp": 7470051,
-          "rank": 346278
+          "rank": 346307
         },
         {
           "id": 5,
           "level": 81,
           "xp": 2236339,
-          "rank": 387912
+          "rank": 387940
         },
         {
           "id": 6,
           "level": 99,
           "xp": 13072519,
-          "rank": 233695
+          "rank": 233717
         },
         {
           "id": 7,
           "level": 99,
           "xp": 13038075,
-          "rank": 280110
+          "rank": 280130
         },
         {
           "id": 8,
           "level": 83,
           "xp": 2833884,
-          "rank": 328355
+          "rank": 328380
         },
         {
           "id": 9,
           "level": 80,
           "xp": 2126963,
-          "rank": 417487
+          "rank": 417517
         },
         {
           "id": 10,
           "level": 80,
           "xp": 2161763,
-          "rank": 369767
+          "rank": 369794
         },
         {
           "id": 11,
           "level": 88,
           "xp": 4461605,
-          "rank": 277063
+          "rank": 277084
         },
         {
           "id": 12,
           "level": 76,
           "xp": 1411414,
-          "rank": 411733
+          "rank": 411767
         },
         {
           "id": 13,
           "level": 83,
           "xp": 2889500,
-          "rank": 315857
+          "rank": 315886
         },
         {
           "id": 14,
           "level": 80,
           "xp": 2048632,
-          "rank": 392226
+          "rank": 392261
         },
         {
           "id": 15,
           "level": 83,
           "xp": 2682641,
-          "rank": 337976
+          "rank": 338006
         },
         {
           "id": 16,
           "level": 81,
           "xp": 2243648,
-          "rank": 340441
+          "rank": 340472
         },
         {
           "id": 17,
           "level": 80,
           "xp": 2077596,
-          "rank": 312304
+          "rank": 312334
         },
         {
           "id": 18,
@@ -1077,67 +1077,67 @@
           "id": 19,
           "level": 88,
           "xp": 4388284,
-          "rank": 287841
+          "rank": 287868
         },
         {
           "id": 20,
           "level": 82,
           "xp": 2523237,
-          "rank": 262133
+          "rank": 262159
         },
         {
           "id": 21,
           "level": 66,
           "xp": 496765,
-          "rank": 369814
+          "rank": 369842
         },
         {
           "id": 22,
           "level": 76,
           "xp": 1396942,
-          "rank": 303632
+          "rank": 303659
         },
         {
           "id": 23,
           "level": 79,
           "xp": 1919322,
-          "rank": 306294
+          "rank": 306325
         },
         {
           "id": 24,
           "level": 88,
           "xp": 4486047,
-          "rank": 262645
+          "rank": 262669
         },
         {
           "id": 25,
           "level": 87,
           "xp": 4007098,
-          "rank": 262599
+          "rank": 262623
         },
         {
           "id": 26,
           "level": 84,
           "xp": 3069554,
-          "rank": 260753
+          "rank": 260776
         },
         {
           "id": 27,
           "level": 74,
           "xp": 10760227,
-          "rank": 226422
+          "rank": 226448
         },
         {
           "id": 28,
           "level": 66,
           "xp": 525128,
-          "rank": 264350
+          "rank": 264374
         },
         {
           "id": 29,
           "level": 73,
           "xp": 1086468,
-          "rank": 215846
+          "rank": 215866
         }
       ],
       "activities": [
@@ -1149,7 +1149,7 @@
         {
           "name": "RuneScore",
           "score": 6445,
-          "rank": 188584
+          "rank": 188604
         }
       ]
     }
