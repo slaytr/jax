@@ -14,19 +14,31 @@ import { usePrefs } from '@/composables/usePrefs';
 const props = defineProps<{ players: any[]; gains: AllGains; period: GainsPeriod }>();
 const view = defineModel<GainsView>('view', { required: true });
 
+/** The line view's own window — Month or Year of history. Only the line view
+ * reads it: the grid view stays lifetime totals, driven by the page-level
+ * `period` prop for its gain chips only. */
+type LineWindow = 'month' | 'year';
+const LINE_WINDOWS: Array<[LineWindow, string]> = [
+  ['month', 'Month'],
+  ['year', 'Year'],
+];
+const lineWindow = ref<LineWindow>('month');
+
 const PERIOD_LABEL: Record<GainsPeriod, string> = { day: 'today', week: 'this week', month: 'this month', year: 'this year' };
 
 // The line view draws in only when it's newly appearing (switching from
 // the grid), not on every re-render — same reasoning as GainsSection's own
 // animateLines, but simpler here since Standings' line view has no
-// Day/Week/Month tabs of its own (fixed to month — see the template below).
+// Day/Week tabs of its own (just Month/Year — see lineWindow below).
 const animateLines = ref(false);
 let previousView: GainsView | null = null;
+let previousWindow: LineWindow | null = null;
 watch(
-  view,
-  (next) => {
-    animateLines.value = next === 'line' && previousView !== 'line';
-    previousView = next;
+  [view, lineWindow],
+  ([nextView, nextWindow]) => {
+    animateLines.value = nextView === 'line' && (previousView !== 'line' || previousWindow !== nextWindow);
+    previousView = nextView;
+    previousWindow = nextWindow;
   },
   { immediate: true },
 );
@@ -111,12 +123,26 @@ function questTooltip(row: any) {
         </h2>
         <ViewToggle v-model="view" label="Standings view" />
       </div>
+      <div v-if="view === 'line'" class="gains-day-picker" role="tablist" aria-label="Graph window">
+        <button
+          v-for="[value, label] in LINE_WINDOWS"
+          :key="value"
+          type="button"
+          class="gains-view-toggle"
+          role="tab"
+          :aria-selected="lineWindow === value"
+          :class="{ 'is-active': lineWindow === value }"
+          @click="lineWindow = value"
+        >
+          {{ label }}
+        </button>
+      </div>
     </div>
 
     <MetricLineCharts
       v-if="view === 'line'"
       :series="gains.totalsSeries"
-      period="month"
+      :period="lineWindow"
       :signed="false"
       :animate="animateLines"
       :value-labels="{ levels: 'Total level', xp: 'Total XP', quests: 'Quest points' }"
