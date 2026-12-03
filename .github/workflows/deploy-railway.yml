@@ -42,7 +42,10 @@ jobs:
       - name: Install Railway CLI
         run: npm install -g @railway/cli
       - name: Deploy web service
-        run: railway up --service web --ci
+        # By service ID, not name: the service is called "runescape frontend"
+        # in Railway now (it was "web" when this workflow was written), and an
+        # ID keeps working through any further renames.
+        run: railway up --service 00846191-86bd-47e0-a632-d2a3bf2f8142 --ci
 
   deploy-cron:
     needs: test
