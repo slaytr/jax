@@ -14,9 +14,10 @@
  * is a normal outcome, not a bug, and is reported as such.
  */
 
+import { USER_AGENT } from './user-agent.mjs';
+
 const ENDPOINT = 'https://secure.runescape.com/m=adventurers-log/api/v1/playerData';
 const REQUEST_TIMEOUT_MS = 20000;
-const USER_AGENT = 'jax-hiscores (github.com/slaytr/jax)';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

@@ -6,6 +6,8 @@
  * project therefore happens server-side, inside the GitHub Actions runner.
  */
 
+import { USER_AGENT } from './user-agent.mjs';
+
 const HISCORE_TABLES = Object.freeze({
   main: 'https://secure.runescape.com/m=hiscore/index_lite.json',
   ironman: 'https://secure.runescape.com/m=hiscore_ironman/index_lite.json',
@@ -39,7 +41,7 @@ async function requestOnce(url) {
   try {
     const response = await fetch(url, {
       signal: controller.signal,
-      headers: { Accept: 'application/json', 'User-Agent': 'jax-hiscores (github.com/slaytr/jax)' },
+      headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
     });
 
     if (response.status === 404) {

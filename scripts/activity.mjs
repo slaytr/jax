@@ -15,9 +15,10 @@
  * {"error":"PLAYER_NOT_FOUND"} back. Normal outcome, not a bug.
  */
 
+import { USER_AGENT } from './user-agent.mjs';
+
 const ENDPOINT = 'https://secure.runescape.com/m=adventurers-log/api/v1/playerEvents';
 const REQUEST_TIMEOUT_MS = 20000;
-const USER_AGENT = 'jax-hiscores (github.com/slaytr/jax)';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
