@@ -93,7 +93,7 @@ function questTooltip(row: any) {
       [
         ['Quest points', known ? formatNumber(player.questPoints) : 'unavailable'],
         ['Quests complete', Number.isFinite(player.questsComplete) ? formatNumber(player.questsComplete) : '—'],
-        ['Source', player.questsStale ? 'cached — RuneMetrics unavailable' : 'RuneMetrics'],
+        ['Source', player.questsStale ? "cached — Adventurer's Log unavailable" : "Adventurer's Log"],
         [`Quest points gained ${periodLabel.value}`, gained > 0 ? `+${formatNumber(gained)}` : 'none'],
       ],
       player.colour,

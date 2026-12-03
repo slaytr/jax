@@ -5,6 +5,15 @@ import { fetchAllLatestActivity, latestActivityFrom, parseActivityDate } from '.
 import { mergePlayers } from '../scripts/snapshots.mjs';
 
 describe('parseActivityDate', () => {
+  it('parses the ISO 8601 date Player Events reports', () => {
+    assert.equal(parseActivityDate('2025-01-13T18:42:32Z'), '2025-01-13T18:42:32.000Z');
+    assert.equal(parseActivityDate('2025-01-13T19:42:32+01:00'), '2025-01-13T18:42:32.000Z');
+  });
+
+  it('returns null for an unparseable ISO-looking date', () => {
+    assert.equal(parseActivityDate('2025-99-99T99:99:99Z'), null);
+  });
+
   it('parses RuneMetrics\' "DD-Mon-YYYY HH:mm" format as UTC', () => {
     assert.equal(parseActivityDate('02-Sep-2026 10:36'), '2026-09-02T10:36:00.000Z');
   });
@@ -24,9 +33,9 @@ describe('parseActivityDate', () => {
 describe('latestActivityFrom', () => {
   it('picks the first (most recent) entry from the activities list', () => {
     const result = latestActivityFrom({
-      activities: [
-        { date: '02-Sep-2026 10:36', text: 'Levelled up Mining.', details: 'I levelled my Mining skill, I am now level 76.' },
-        { date: '01-Sep-2026 06:47', text: 'Levelled up Slayer.', details: 'I levelled my Slayer skill, I am now level 73.' },
+      events: [
+        { type: 'rs_plog_levelup_count', date: '2026-09-02T10:36:00Z', text: 'Levelled up Mining.', details: 'I levelled my Mining skill, I am now level 76.' },
+        { type: 'rs_plog_levelup_count', date: '2026-09-01T06:47:00Z', text: 'Levelled up Slayer.', details: 'I levelled my Slayer skill, I am now level 73.' },
       ],
     });
 
@@ -36,21 +45,22 @@ describe('latestActivityFrom', () => {
   });
 
   it('reports ok with nulls when a real (empty) profile has no activity yet', () => {
-    const result = latestActivityFrom({ activities: [] });
+    const result = latestActivityFrom({ events: [] });
     assert.equal(result.ok, true);
     assert.equal(result.text, null);
     assert.equal(result.date, null);
   });
 
   it('reports a private profile as a reason, not a crash', () => {
-    const result = latestActivityFrom({ error: 'PROFILE_PRIVATE' });
+    const result = latestActivityFrom({ error: 'PLAYER_NOT_FOUND' });
     assert.equal(result.ok, false);
-    assert.match(result.error, /PROFILE_PRIVATE/);
+    assert.match(result.error, /PLAYER_NOT_FOUND/);
   });
 
   it('rejects a payload with no activities list', () => {
     assert.equal(latestActivityFrom({}).ok, false);
     assert.equal(latestActivityFrom(null).ok, false);
+    assert.equal(latestActivityFrom({ activities: [] }).ok, false, 'the old RuneMetrics key is no longer valid');
   });
 });
 
@@ -85,7 +95,7 @@ describe('mergePlayers with latest activity', () => {
 
   it('keeps the previous latest activity when the profile turns private', () => {
     const previous = [{ slug: 'a', name: 'A', latestActivity: { text: 'Quest complete: Lost City', details: null, date: '2026-08-01T00:00:00.000Z' } }];
-    const [player] = mergePlayers(roster, [hiscoreOk], previous, {}, { a: { ok: false, error: 'RuneMetrics: PROFILE_PRIVATE' } });
+    const [player] = mergePlayers(roster, [hiscoreOk], previous, {}, { a: { ok: false, error: "Adventurer's Log: PLAYER_NOT_FOUND" } });
 
     assert.deepEqual(player.latestActivity, { text: 'Quest complete: Lost City', details: null, date: '2026-08-01T00:00:00.000Z' });
   });

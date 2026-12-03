@@ -4,17 +4,18 @@ import { describe, it } from 'node:test';
 import { questPointsFrom } from '../scripts/quests.mjs';
 import { keepQuestPointsMonotonic, mergePlayers } from '../scripts/snapshots.mjs';
 
-const quest = (title, status, questPoints) => ({ title, status, questPoints, difficulty: 0, members: false });
+const quest = (title, status, qp) => ({ title, status, qp, difficulty: 0, members: false, eligible: true });
+const byId = (...quests) => Object.fromEntries(quests.map((q, i) => [String(100 + i), q]));
 
 describe('questPointsFrom', () => {
   it('sums points across completed quests only', () => {
     const result = questPointsFrom({
-      quests: [
+      quests: byId(
         quest('Cook\'s Assistant', 'COMPLETED', 1),
         quest('Dragon Slayer', 'COMPLETED', 2),
         quest('Lost City', 'STARTED', 3),
         quest('Monkey Madness', 'NOT_STARTED', 3),
-      ],
+      ),
     });
 
     assert.equal(result.ok, true);
@@ -25,23 +26,30 @@ describe('questPointsFrom', () => {
     assert.deepEqual(result.startedQuests, ['Lost City']);
   });
 
-  it('treats a missing questPoints value as zero rather than NaN', () => {
-    const result = questPointsFrom({ quests: [quest('Odd One', 'COMPLETED', undefined)] });
+  it('prefers the top-level qp, which handles special cases a per-quest sum misses', () => {
+    const result = questPointsFrom({ qp: 235, qp_max: 476, quests: byId(quest('Sheep Shearer', 'COMPLETED', 1)) });
+
+    assert.equal(result.questPoints, 235);
+  });
+
+  it('treats a missing qp value as zero rather than NaN', () => {
+    const result = questPointsFrom({ quests: byId(quest('Odd One', 'COMPLETED', undefined)) });
 
     assert.equal(result.ok, true);
     assert.equal(result.questPoints, 0);
   });
 
   it('reports a private profile as a reason, not a crash', () => {
-    const result = questPointsFrom({ error: 'PROFILE_PRIVATE', loggedIn: 'false' });
+    const result = questPointsFrom({ error: 'PLAYER_NOT_FOUND' });
 
     assert.equal(result.ok, false);
-    assert.match(result.error, /PROFILE_PRIVATE/);
+    assert.match(result.error, /PLAYER_NOT_FOUND/);
   });
 
   it('rejects a payload with no quest list', () => {
     assert.equal(questPointsFrom({}).ok, false);
     assert.equal(questPointsFrom(null).ok, false);
+    assert.equal(questPointsFrom({ quests: [] }).ok, false, 'the old array shape is no longer valid');
   });
 });
 
@@ -76,7 +84,7 @@ describe('mergePlayers with quest points', () => {
       { slug: 'a', name: 'A', questPoints: 159, questsComplete: 107, completedQuests: ['Dragon Slayer'], startedQuests: ['Lost City'] },
     ];
     const [player] = mergePlayers(roster, [hiscoreOk], previous, {
-      a: { ok: false, error: 'RuneMetrics: PROFILE_PRIVATE' },
+      a: { ok: false, error: "Adventurer's Log: PLAYER_NOT_FOUND" },
     });
 
     assert.equal(player.questPoints, 159, 'a private profile must not zero the column');

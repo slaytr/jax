@@ -178,7 +178,7 @@ committed; `npm install` is still needed for its few runtime dependencies
 |---|---|
 | `scripts/hiscores.mjs` | RS3 hiscore feed client — retries, timeouts, validation |
 | `scripts/group-rank.mjs` | Parses the competitive ladder out of the page's RSC payload |
-| `scripts/quests.mjs` | Quest points, summed from the RuneMetrics quest list |
+| `scripts/quests.mjs` | Quest points and completion, from the Adventurer's Log Player Data API |
 | `scripts/snapshots.mjs` | Pure snapshot transforms (build a snapshot, redundancy check, merge) |
 | `scripts/update.mjs` | `runUpdate()`/`runPlayerUpdate()` — orchestrates one fetch cycle; `main()` is the local file-sink CLI (`npm run update`) |
 | `api/jobs/update-job.mjs` | The Postgres sink over the same `runUpdate()` — the cron entry point and what the refresh routes call |
@@ -207,9 +207,9 @@ the hourly cron, a manual `POST /api/refresh`, or a local `npm run update`:
 ### Quest points come from a different API
 
 The hiscore feed has no quest-points field — its activities list carries
-RuneScore and clue counts only. Quest points are summed from completed entries
-in the RuneMetrics quest list instead. RuneMetrics honours the in-game privacy
-setting, so a player who hides their profile returns `PROFILE_PRIVATE`; that is
+RuneScore and clue counts only. Quest points come from the game's own `qp` total
+in the Adventurer's Log Player Data API instead (RuneMetrics went offline 10 Nov 2026). An
+unknown or hidden player returns `PLAYER_NOT_FOUND`; that is
 a normal outcome, and their previous total is kept rather than reset to zero.
 
 ### Rank and level movement

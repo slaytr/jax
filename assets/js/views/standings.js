@@ -116,7 +116,7 @@ function questRow(row, selectedPlayer, onSelectPlayer, gained, periodLabel, anim
       [
         ['Quest points', known ? formatNumber(player.questPoints) : 'unavailable'],
         ['Quests complete', Number.isFinite(player.questsComplete) ? formatNumber(player.questsComplete) : '—'],
-        ['Source', player.questsStale ? 'cached — RuneMetrics unavailable' : 'RuneMetrics'],
+        ['Source', player.questsStale ? "cached — Adventurer's Log unavailable" : "Adventurer's Log"],
         [`Quest points gained ${periodLabel}`, gained > 0 ? `+${formatNumber(gained)}` : 'none'],
       ],
       player.colour,
