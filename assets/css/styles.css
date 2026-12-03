@@ -2024,6 +2024,8 @@ body::after {
    select, hover, or read a tooltip on. */
 .lb-entry-empty {
   cursor: default;
+  /* Faded so the occupied cells carry the eye; the slot is still reserved. */
+  opacity: 0.45;
 }
 
 /* Selected: every cell of this player in the grid tints with their own
