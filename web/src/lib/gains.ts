@@ -170,3 +170,16 @@ export function computeAllGains(snapshots: any[], players: any[], dayOffset = 0)
 }
 
 export type AllGains = ReturnType<typeof computeAllGains>;
+
+/** Raw-totals series (Account standings' line view) for just the Year
+ * window, over a snapshot list of the caller's choosing — Standings.vue
+ * feeds it the on-demand daily history, since the page's own snapshots only
+ * reach back about a month. Shaped like `AllGains['totalsSeries']` (with
+ * only `year` filled in) so MetricLineCharts reads it unchanged. */
+export function computeYearTotalsSeries(snapshots: any[], players: any[]) {
+  return {
+    levels: { year: computeGainsSeries(snapshots, players, YEAR_SECONDS, 'level') },
+    xp: { year: computeGainsSeries(snapshots, players, YEAR_SECONDS, 'xp') },
+    quests: { year: computeGainsSeries(snapshots, players, YEAR_SECONDS, 'quests') },
+  };
+}

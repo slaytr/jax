@@ -2,12 +2,14 @@
 import { computed, ref, watch } from 'vue';
 
 import { questStandings, standings } from '@shared/compute.js';
+import { loadYearHistory } from '@shared/data.js';
 import { formatCompact, formatNumber, formatRank } from '@shared/format.js';
 import { MAX_QUEST_POINTS, MAX_TOTAL_LEVEL, QUEST_POINTS_ICON, TOTAL_LEVEL_ICON } from '@shared/config.js';
-import type { AllGains, GainsPeriod, GainsView } from '@/lib/gains';
+import { computeYearTotalsSeries, type AllGains, type GainsPeriod, type GainsView } from '@/lib/gains';
 import { tooltipContent, vTooltip } from '@/lib/tooltipDirective';
 import MetricLineCharts from '@/components/charts/MetricLineCharts.vue';
 import OdometerValue from '@/components/OdometerValue.vue';
+import PeriodToggle from '@/components/PeriodToggle.vue';
 import ViewToggle from '@/components/ViewToggle.vue';
 import { usePrefs } from '@/composables/usePrefs';
 
@@ -18,11 +20,29 @@ const view = defineModel<GainsView>('view', { required: true });
  * reads it: the grid view stays lifetime totals, driven by the page-level
  * `period` prop for its gain chips only. */
 type LineWindow = 'month' | 'year';
-const LINE_WINDOWS: Array<[LineWindow, string]> = [
-  ['month', 'Month'],
-  ['year', 'Year'],
-];
+const LINE_WINDOWS: LineWindow[] = ['month', 'year'];
 const lineWindow = ref<LineWindow>('month');
+
+// The page's own snapshots only reach back about a month (data.js's
+// HISTORY_WINDOW_DAYS), so Year pulls a separate daily-resolution year of
+// history the first time it's chosen — see loadYearHistory.
+const yearSnapshots = ref<any[] | null>(null);
+const yearStatus = ref<'idle' | 'loading' | 'error'>('idle');
+
+async function loadYear() {
+  yearStatus.value = 'loading';
+  try {
+    yearSnapshots.value = await loadYearHistory();
+    yearStatus.value = 'idle';
+  } catch (cause) {
+    console.error('Could not load a year of history:', cause);
+    yearStatus.value = 'error';
+  }
+}
+
+const yearSeries = computed(() => (yearSnapshots.value ? computeYearTotalsSeries(yearSnapshots.value, props.players) : null));
+const lineSeries = computed<any>(() => (lineWindow.value === 'year' ? yearSeries.value : props.gains.totalsSeries));
+const lineStatus = computed(() => (lineWindow.value === 'year' && !yearSeries.value ? yearStatus.value : 'idle'));
 
 const PERIOD_LABEL: Record<GainsPeriod, string> = { day: 'today', week: 'this week', month: 'this month', year: 'this year' };
 
@@ -41,6 +61,23 @@ watch(
     previousWindow = nextWindow;
   },
   { immediate: true },
+);
+
+watch(
+  [view, lineWindow],
+  ([nextView, nextWindow]) => {
+    if (nextView === 'line' && nextWindow === 'year' && yearSnapshots.value === null && yearStatus.value !== 'loading') void loadYear();
+  },
+  { immediate: true },
+);
+
+// A refresh moved the numbers: quietly re-pull the year too, once it has
+// been loaded, so the graph's right-hand end doesn't go stale.
+watch(
+  () => props.players,
+  () => {
+    if (yearSnapshots.value !== null) void loadYear();
+  },
 );
 
 const { prefs, savePref } = usePrefs();
@@ -123,25 +160,17 @@ function questTooltip(row: any) {
         </h2>
         <ViewToggle v-model="view" label="Standings view" />
       </div>
-      <div v-if="view === 'line'" class="gains-day-picker" role="tablist" aria-label="Graph window">
-        <button
-          v-for="[value, label] in LINE_WINDOWS"
-          :key="value"
-          type="button"
-          class="gains-view-toggle"
-          role="tab"
-          :aria-selected="lineWindow === value"
-          :class="{ 'is-active': lineWindow === value }"
-          @click="lineWindow = value"
-        >
-          {{ label }}
-        </button>
-      </div>
+      <PeriodToggle v-if="view === 'line'" v-model="lineWindow" :periods="LINE_WINDOWS" label="Graph window" />
     </div>
 
+    <p v-if="view === 'line' && lineStatus === 'loading'" class="chart-empty">Loading a year of history…</p>
+    <p v-else-if="view === 'line' && lineStatus === 'error'" class="chart-empty">
+      Couldn't load the year of history.
+      <button type="button" class="gains-view-toggle" @click="loadYear">Retry</button>
+    </p>
     <MetricLineCharts
-      v-if="view === 'line'"
-      :series="gains.totalsSeries"
+      v-else-if="view === 'line'"
+      :series="lineSeries"
       :period="lineWindow"
       :signed="false"
       :animate="animateLines"

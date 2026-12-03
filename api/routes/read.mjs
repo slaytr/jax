@@ -14,6 +14,26 @@ import { readCurrentLatest, fetchGroup } from '../store/current-state.mjs';
 const DEFAULT_HISTORY_DAYS = 33;
 const MAX_HISTORY_DAYS = 366;
 
+/** Every stored snapshot in the window, or — with `daily` — just the last
+ * one of each UTC day. A year of hourly snapshots (each carrying every
+ * player's full skill vector) is far more than a line chart needs, so the
+ * Account standings Year view asks for the daily cut instead. */
+const SNAPSHOTS_SQL = `
+  select s.taken_at, s.group_rank, ps.player_slug, ps.xp, ps.levels, ps.quest_points
+  from snapshots s
+  join player_snapshots ps on ps.snapshot_id = s.id
+  where s.taken_at >= $1`;
+const DAILY_SNAPSHOTS_SQL = `
+  select s.taken_at, s.group_rank, ps.player_slug, ps.xp, ps.levels, ps.quest_points
+  from snapshots s
+  join player_snapshots ps on ps.snapshot_id = s.id
+  where s.id in (
+    select distinct on (date_trunc('day', taken_at at time zone 'utc')) id
+    from snapshots
+    where taken_at >= $1
+    order by date_trunc('day', taken_at at time zone 'utc'), taken_at desc
+  )`;
+
 async function handleLatest(request, reply) {
   const data = await readCurrentLatest();
   if (!data) {
@@ -34,14 +54,8 @@ async function handleHistory(request, reply) {
   // find past that point, so there's no reason to make Postgres scan for it.
   const earliest = trackingSince && trackingSince > windowStart ? trackingSince : windowStart;
 
-  const { rows } = await query(
-    `select s.taken_at, s.group_rank, ps.player_slug, ps.xp, ps.levels, ps.quest_points
-     from snapshots s
-     join player_snapshots ps on ps.snapshot_id = s.id
-     where s.taken_at >= $1
-     order by s.taken_at asc`,
-    [earliest.toISOString()],
-  );
+  const daily = request.query?.daily === '1' || request.query?.daily === 'true';
+  const { rows } = await query(`${daily ? DAILY_SNAPSHOTS_SQL : SNAPSHOTS_SQL} order by s.taken_at asc`, [earliest.toISOString()]);
 
   return ok(reply, { snapshots: projectHistory(rows) });
 }

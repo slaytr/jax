@@ -41,6 +41,17 @@ function decorate(players) {
   }));
 }
 
+/**
+ * A year of history, one snapshot per UTC day (/api/history?daily=1) — for
+ * the Account standings Year graph, which needs far more reach than the
+ * default window but nothing like hourly resolution. Fetched on demand
+ * rather than with the page, so it costs nothing until someone asks.
+ */
+export async function loadYearHistory() {
+  const history = await apiGet('/history?days=366&daily=1');
+  return history.snapshots;
+}
+
 export async function loadGroupData() {
   const [latest, history] = await Promise.all([
     apiGet('/latest').then(validateLatest),

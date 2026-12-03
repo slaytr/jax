@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 
 import type { GainsPeriod } from '@/lib/gains';
 
@@ -14,13 +14,18 @@ import type { GainsPeriod } from '@/lib/gains';
  */
 const period = defineModel<GainsPeriod>({ required: true });
 
-const PERIODS: Array<[GainsPeriod, string]> = [
-  ['day', 'Day'],
-  ['week', 'Week'],
-  ['month', 'Month'],
-  ['year', 'Year'],
-];
-const periodIndex = (value: GainsPeriod) => PERIODS.findIndex(([v]) => v === value);
+const LABELS: Record<GainsPeriod, string> = { day: 'Day', week: 'Week', month: 'Month', year: 'Year' };
+
+/** Which tabs to offer, in order — all four by default; Account standings'
+ * graph passes just month/year. The sliding indicator's width comes from
+ * the matching .tabs-2up/.tabs-4up class. */
+const props = withDefaults(defineProps<{ periods?: GainsPeriod[]; label?: string }>(), {
+  periods: () => ['day', 'week', 'month', 'year'],
+  label: 'Gains period',
+});
+
+const PERIODS = computed<Array<[GainsPeriod, string]>>(() => props.periods.map((value) => [value, LABELS[value]]));
+const periodIndex = (value: GainsPeriod) => PERIODS.value.findIndex(([v]) => v === value);
 
 const indicatorIndex = ref(periodIndex(period.value));
 
@@ -38,7 +43,7 @@ watch(period, async (value, previous) => {
 </script>
 
 <template>
-  <div class="tabs tabs-4up" role="tablist" aria-label="Gains period">
+  <div class="tabs" :class="periods.length === 2 ? 'tabs-2up' : 'tabs-4up'" role="tablist" :aria-label="label">
     <span class="tabs-indicator" aria-hidden="true" :style="{ transform: `translateX(${indicatorIndex * 100}%)` }" />
     <button
       v-for="[value, label] in PERIODS"
