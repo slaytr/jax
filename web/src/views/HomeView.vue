@@ -9,6 +9,7 @@ import Standings from '@/components/Standings.vue';
 import SkillMatrix from '@/components/SkillMatrix.vue';
 import { useGainsViewState } from '@/composables/useGainsViewState';
 import { useGroupData } from '@/composables/useGroupData';
+import { useYearHistory } from '@/composables/useYearHistory';
 
 // Same singleton App.vue already fetched for the masthead — this just
 // attaches to the existing refs, no second request (see useGroupData.ts).
@@ -17,7 +18,17 @@ import { useGroupData } from '@/composables/useGroupData';
 const { data } = useGroupData();
 const { gainsView, gainsPeriod, standingsView } = useGainsViewState();
 
-const gains = computed(() => (data.value ? computeAllGains(data.value.snapshots, data.value.players) : null));
+const { yearSnapshots, ensureYearHistory, refreshYearHistory } = useYearHistory();
+
+const gains = computed(() => (data.value ? computeAllGains(data.value.snapshots, data.value.players, 0, yearSnapshots.value) : null));
+
+// The Year period reaches back further than the page's own ~month of
+// snapshots, so pull the daily year history the first time it's chosen, and
+// re-pull it after a data refresh so its right-hand end stays current.
+watch(gainsPeriod, (period) => {
+  if (period === 'year') void ensureYearHistory();
+}, { immediate: true });
+watch(() => data.value?.fetchedAt, () => void refreshYearHistory());
 
 watch(
   data,
@@ -35,10 +46,13 @@ watch(
        silently renders nothing once wrapped in a real Transition (Vue only
        warns about it in dev builds, so it's easy to miss). -->
   <div v-if="data" class="home-view">
-    <StarsRow :players="data.players" />
+    <div class="home-top" :class="{ 'is-full': standingsView === 'line' }">
+      <Standings :players="data.players" :gains="gains!" :period="gainsPeriod" v-model:view="standingsView" />
+      <!-- The graph view gives Standings the whole row, so Stars steps aside. -->
+      <StarsRow v-if="standingsView !== 'line'" :players="data.players" />
+    </div>
     <HighlightsRow :gains="gains!" :snapshots="data.snapshots" :players="data.players" />
     <GainsSection :gains="gains!" :players="data.players" :snapshots="data.snapshots" v-model:view="gainsView" v-model:period="gainsPeriod" />
-    <Standings :players="data.players" :gains="gains!" :period="gainsPeriod" v-model:view="standingsView" />
     <SkillMatrix :players="data.players" :snapshots="data.snapshots" />
   </div>
 </template>

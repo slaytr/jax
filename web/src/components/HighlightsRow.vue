@@ -267,11 +267,15 @@ const SLIDES = [
   { key: 'players', label: 'Podium and players' },
 ] as const;
 const ROTATE_MS = 9000;
+/** Temporarily off: the carousel stays on Weekly leaders (slide 0) until a
+ * dot is clicked. Flip back to true to restore the timed switching. */
+const AUTO_ROTATE = false;
 const slide = ref(0);
 const paused = ref(false);
 let rotateTimer: ReturnType<typeof setInterval> | undefined;
 
 onMounted(() => {
+  if (!AUTO_ROTATE) return;
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
   rotateTimer = setInterval(() => {
     if (!paused.value) slide.value = (slide.value + 1) % SLIDES.length;

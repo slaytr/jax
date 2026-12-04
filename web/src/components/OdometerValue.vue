@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, watch } from 'vue';
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 /**
  * A number that counts/rolls from its old value to a new one instead of
  * just jumping — Standings' own headline totals, which now hold a stable
  * player reference across a reload (see useGroupData.ts's reconcile) and
  * so only actually re-render when that player's number really changed.
- * Skipped on first mount (nothing to animate from yet) and for anyone with
+ * Skipped on first mount (nothing to animate from yet) unless `fromZero` asks
+ * it to roll up from 0 as it appears, and for anyone with
  * prefers-reduced-motion set — `text` is just set straight to the
  * formatted value either way, so the template never has to branch on it.
  */
@@ -15,8 +16,10 @@ const props = withDefaults(
     value: number;
     format: (value: number) => string;
     duration?: number;
+    /** Roll up from 0 to `value` when first mounted (e.g. a view just switched in). */
+    fromZero?: boolean;
   }>(),
-  { duration: 700 },
+  { duration: 700, fromZero: false },
 );
 
 const reduceMotion =
@@ -27,8 +30,10 @@ const reduceMotion =
 // The raw number the animation is currently at — not just whatever it last
 // settled on — so a value that changes again mid-roll continues smoothly
 // from there instead of snapping back to the previously committed number.
-const current = ref(props.value);
-const text = ref(props.format(props.value));
+// With `fromZero` it starts at 0 so the final number never flashes first.
+const startValue = props.fromZero && Number.isFinite(props.value) ? 0 : props.value;
+const current = ref(startValue);
+const text = ref(props.format(startValue));
 
 let frame: number | undefined;
 
@@ -60,6 +65,10 @@ watch(
     animateTo(current.value, next);
   },
 );
+
+onMounted(() => {
+  if (props.fromZero && Number.isFinite(props.value)) animateTo(0, props.value);
+});
 
 onBeforeUnmount(() => {
   if (frame !== undefined) cancelAnimationFrame(frame);

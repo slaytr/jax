@@ -2020,6 +2020,30 @@ body::after {
   outline: none;
 }
 
+/* The gains grid's cells are at least a filled cell's natural height (name +
+   figure + top-skill line), so a band keeps its height whether or not anyone
+   has an entry — otherwise an all-empty band collapses. A minimum, not a fixed
+   height: when the row is taller (the split view stretches the grid to its
+   chart's height) the cell grows to fill it, rather than leaving a strip of
+   the grid's hairline background showing as a thick border. The band label
+   is trimmed so a wrapped label ("Quest points") never makes the row taller
+   than the cells. */
+.gains-grid .lb-entry {
+  min-height: 4rem;
+}
+
+.gains-grid .lb-band-head {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+/* The split view's cells are narrow (the grid shares the row with a chart), so
+   a figure and its top-skill line wrap onto two lines. Reserve that height in
+   every band so the three rows still match whether or not they wrap. */
+.gains-split-grid .lb-entry {
+  min-height: 5.25rem;
+}
+
 /* No gains this period: a bare reserved slot, not a button — nothing to
    select, hover, or read a tooltip on. */
 .lb-entry-empty {
@@ -2455,29 +2479,92 @@ body::after {
 }
 
 .stars-row-players {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* Wide enough: every player in one single row. Columns size to their content
-   (then share the leftover space), so a long name like HighlordWhos gets
-   the room it needs instead of every card being forced to the same width. */
-@media (min-width: 1000px) {
-  .stars-row-players {
-    grid-auto-flow: column;
-    grid-auto-columns: auto;
-    grid-template-columns: none;
+/* Home's top row: Account standings takes two thirds, the Stars leaderboard
+   the remaining third. Stacks on narrower screens. `minmax(0, …)` lets the
+   standings' own wide content shrink instead of blowing the grid out. */
+.home-top {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0 1.5rem;
+  align-items: start;
+}
+
+/* Graph view: Standings alone, full width (Stars is not rendered). */
+.home-top.is-full {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 1000px) {
+  .home-top {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* One line per player: swatch + name on the left, the five counts on the
-   right. The name truncates before the counts ever wrap. */
+/* The star kinds double as the leaderboard's sort toggles, at the header's
+   right edge. */
+.stars-sort {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.stars-sort-btn {
+  padding: 0.15rem 0.4rem;
+  font-size: 0.95rem;
+  line-height: 1;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+.stars-sort-btn:hover,
+.stars-sort-btn:focus-visible {
+  opacity: 1;
+}
+
+.stars-sort-btn.is-active {
+  opacity: 1;
+  background: var(--surface-2);
+  border-color: currentColor;
+}
+
+/* Re-ranking: rows glide to their new slot (Vue's TransitionGroup adds
+   -move while they travel). Skipped under reduced motion — they just swap. */
+.stars-rank-move {
+  transition: transform 0.45s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars-rank-move {
+    transition: none;
+  }
+}
+
+.stars-row-place {
+  flex: none;
+  width: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+/* One line per player: place, swatch + name on the left, the five counts on
+   the right. The name truncates before the counts ever wrap. */
 .stars-row-player {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.3rem;
+  gap: 0.4rem;
   min-width: 0;
   padding: 0.4rem 0.4rem;
   background: var(--surface-1);
@@ -8300,6 +8387,11 @@ body[data-ready] .loading {
   .lb-entry {
     gap: 0.15rem;
     padding: 0.5rem 0.35rem 0.6rem;
+  }
+
+  /* The compact cell has no secondary line, so its minimum height is shorter. */
+  .gains-grid .lb-entry {
+    min-height: 3.25rem;
   }
 
   .lb-name {

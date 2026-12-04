@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
-import { el } from '@shared/dom.js';
 import { formatCompact, formatNumber } from '@shared/format.js';
 import { iconFor, QUEST_POINTS_ICON } from '@shared/config.js';
-import { tooltipContent, vTooltip } from '@/lib/tooltipDirective';
+import { questGainTooltip, skillGainTooltip } from '@/lib/gainsTooltips';
+import { vTooltip } from '@/lib/tooltipDirective';
 import OdometerValue from '@/components/OdometerValue.vue';
 
 const props = defineProps<{
@@ -41,48 +41,10 @@ const withPlace = (rows: any[], key: string) => rows.map((row, index) => ({ row,
 const levelRows = computed(() => withPlace(props.levels.rows, 'total'));
 const xpRows = computed(() => withPlace(props.xp.rows, 'total'));
 const questRows = computed(() => withPlace(props.quests.rows, 'gained'));
-
-/** A skill's icon plus its gain — used both inline (top skill under the
- * headline value) and in the tooltip's per-skill breakdown grid. */
-function skillGainNode(entry: { skill: any; gained: number }, className = 'skill-gain') {
-  return el('span', { class: className }, [
-    el('img', { src: iconFor(entry.skill), alt: '', width: 14, height: 14, decoding: 'async' }),
-    el('span', { class: 'visually-hidden', text: `${entry.skill.name} ` }),
-    el('span', { text: `+${formatCompact(entry.gained)}` }),
-  ]);
-}
-
-function skillBreakdownExtra(bySkill: Array<{ skill: any; gained: number }>) {
-  if (bySkill.length === 0) return null;
-  return el('div', { class: 'tooltip-skills' }, [
-    el('p', { class: 'tooltip-skills-label', text: 'Skills trained' }),
-    el('div', { class: 'tooltip-skills-grid' }, bySkill.map((entry) => skillGainNode(entry))),
-  ]);
-}
-
-function skillGainTooltip(row: any, valueLabel: string) {
-  return () => {
-    const top = row.bySkill[0];
-    return tooltipContent(
-      row.player.name,
-      [
-        [valueLabel, formatNumber(row.total)],
-        ['Skills trained', formatNumber(row.bySkill.length)],
-        ['Top skill', top ? skillGainNode(top, 'skill-gain is-top') : '—'],
-      ],
-      row.player.colour,
-      skillBreakdownExtra(row.bySkill),
-    );
-  };
-}
-
-function questGainTooltip(row: any) {
-  return () => tooltipContent(row.player.name, [['Quest points gained', formatNumber(row.gained)]], row.player.colour);
-}
 </script>
 
 <template>
-  <div class="lb-stack">
+  <div class="lb-stack gains-grid">
     <div class="lb-band" :class="{ 'is-active-metric': activeMetric === 'levels' }">
       <div class="lb-band-head">
         <button v-if="activeMetric !== undefined" type="button" class="lb-band-label lb-band-label-button" @click="emit('select', '', 'levels')">Levels</button>

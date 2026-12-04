@@ -43,3 +43,44 @@ describe('computeAllGains.hot', () => {
     expect(gains.hot.xp.week).toBeNull();
   });
 });
+
+describe('computeAllGains year history', () => {
+  // The page's own snapshots only span about a month; a separately loaded
+  // daily year history is what lets the Year period reach further back.
+  const recent = [
+    { t: t('2026-11-24T00:00:00Z'), p: { a: [5000], b: [900] } },
+    { t: t('2026-12-03T00:00:00Z'), p: { a: [5400], b: [950] } },
+  ];
+  const yearHistory = [
+    { t: t('2026-01-05T00:00:00Z'), p: { a: [1000], b: [100] } },
+    { t: t('2026-06-01T00:00:00Z'), p: { a: [3000], b: [500] } },
+    ...recent,
+  ];
+
+  const xpTotal = (gains: ReturnType<typeof computeAllGains>, slug: string, period: 'month' | 'year') =>
+    gains.xp[period].rows.find((row: any) => row.player.slug === slug)?.total;
+
+  it('measures Year from the longer history when it is provided', () => {
+    const gains = computeAllGains(recent, players, 0, yearHistory);
+
+    expect(xpTotal(gains, 'a', 'year')).toBe(4400);
+  });
+
+  it('leaves the month (and shorter) periods on the page snapshots', () => {
+    const gains = computeAllGains(recent, players, 0, yearHistory);
+
+    expect(xpTotal(gains, 'a', 'month')).toBe(400);
+  });
+
+  it('falls back to the page snapshots for Year until the history arrives', () => {
+    expect(xpTotal(computeAllGains(recent, players, 0, null), 'a', 'year')).toBe(400);
+    expect(xpTotal(computeAllGains(recent, players, 0, []), 'a', 'year')).toBe(400);
+  });
+
+  it('draws the year line chart from the longer history too', () => {
+    const gains = computeAllGains(recent, players, 0, yearHistory);
+    const row = gains.totalsSeries.xp.year.rows.find((entry: any) => entry.player.slug === 'a');
+
+    expect(row.points[0].t).toBe(t('2026-01-05T00:00:00Z'));
+  });
+});

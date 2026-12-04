@@ -110,12 +110,17 @@ function hotSlugFor(
  * section's day picker, for stepping back through the last week one
  * calendar day at a time without disturbing week/month at all.
  */
-export function computeAllGains(snapshots: any[], players: any[], dayOffset = 0) {
+export function computeAllGains(snapshots: any[], players: any[], dayOffset = 0, yearSnapshots: any[] | null = null) {
+  // The page's own snapshots only reach back about a month, so the Year
+  // period reads from the separately loaded daily year history when it's
+  // there (useYearHistory) — until then it falls back to what we have.
+  const yearSource = yearSnapshots && yearSnapshots.length > 0 ? yearSnapshots : snapshots;
+
   const forEachPeriod = (compute: (s: any[], p: any[], w: any) => any) => ({
     day: compute(snapshots, players, CALENDAR_DAY),
     week: compute(snapshots, players, WEEK_SECONDS),
     month: compute(snapshots, players, MONTH_SECONDS),
-    year: compute(snapshots, players, YEAR_SECONDS),
+    year: compute(yearSource, players, YEAR_SECONDS),
   });
 
   const levels = forEachPeriod(computeLevelGains);
@@ -133,7 +138,7 @@ export function computeAllGains(snapshots: any[], players: any[], dayOffset = 0)
     day: hotSlugFor(perPeriod.day, snapshots, players, PERIOD_WINDOWS.day, valueKey, compute),
     week: hotSlugFor(perPeriod.week, snapshots, players, PERIOD_WINDOWS.week, valueKey, compute),
     month: hotSlugFor(perPeriod.month, snapshots, players, PERIOD_WINDOWS.month, valueKey, compute),
-    year: hotSlugFor(perPeriod.year, snapshots, players, PERIOD_WINDOWS.year, valueKey, compute),
+    year: hotSlugFor(perPeriod.year, yearSource, players, PERIOD_WINDOWS.year, valueKey, compute),
   });
 
   const series = {
@@ -170,16 +175,3 @@ export function computeAllGains(snapshots: any[], players: any[], dayOffset = 0)
 }
 
 export type AllGains = ReturnType<typeof computeAllGains>;
-
-/** Raw-totals series (Account standings' line view) for just the Year
- * window, over a snapshot list of the caller's choosing — Standings.vue
- * feeds it the on-demand daily history, since the page's own snapshots only
- * reach back about a month. Shaped like `AllGains['totalsSeries']` (with
- * only `year` filled in) so MetricLineCharts reads it unchanged. */
-export function computeYearTotalsSeries(snapshots: any[], players: any[]) {
-  return {
-    levels: { year: computeGainsSeries(snapshots, players, YEAR_SECONDS, 'level') },
-    xp: { year: computeGainsSeries(snapshots, players, YEAR_SECONDS, 'xp') },
-    quests: { year: computeGainsSeries(snapshots, players, YEAR_SECONDS, 'quests') },
-  };
-}

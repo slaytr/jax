@@ -2,47 +2,32 @@
 import { computed, ref, watch } from 'vue';
 
 import { questStandings, standings } from '@shared/compute.js';
-import { loadYearHistory } from '@shared/data.js';
 import { formatCompact, formatNumber, formatRank } from '@shared/format.js';
 import { MAX_QUEST_POINTS, MAX_TOTAL_LEVEL, QUEST_POINTS_ICON, TOTAL_LEVEL_ICON } from '@shared/config.js';
-import { computeYearTotalsSeries, type AllGains, type GainsPeriod, type GainsView } from '@/lib/gains';
+import type { AllGains, GainsPeriod, GainsView } from '@/lib/gains';
 import { tooltipContent, vTooltip } from '@/lib/tooltipDirective';
 import MetricLineCharts from '@/components/charts/MetricLineCharts.vue';
 import OdometerValue from '@/components/OdometerValue.vue';
 import PeriodToggle from '@/components/PeriodToggle.vue';
 import ViewToggle from '@/components/ViewToggle.vue';
 import { usePrefs } from '@/composables/usePrefs';
+import { useYearHistory } from '@/composables/useYearHistory';
 
 const props = defineProps<{ players: any[]; gains: AllGains; period: GainsPeriod }>();
 const view = defineModel<GainsView>('view', { required: true });
 
-/** The line view's own window — Month or Year of history. Only the line view
- * reads it: the grid view stays lifetime totals, driven by the page-level
- * `period` prop for its gain chips only. */
+/** The line view's own window — Month or Year of history (Year by default).
+ * Only the line view reads it: the grid view stays lifetime totals, driven by
+ * the page-level `period` prop for its gain chips only. */
 type LineWindow = 'month' | 'year';
 const LINE_WINDOWS: LineWindow[] = ['month', 'year'];
-const lineWindow = ref<LineWindow>('month');
+const lineWindow = ref<LineWindow>('year');
 
-// The page's own snapshots only reach back about a month (data.js's
-// HISTORY_WINDOW_DAYS), so Year pulls a separate daily-resolution year of
-// history the first time it's chosen — see loadYearHistory.
-const yearSnapshots = ref<any[] | null>(null);
-const yearStatus = ref<'idle' | 'loading' | 'error'>('idle');
-
-async function loadYear() {
-  yearStatus.value = 'loading';
-  try {
-    yearSnapshots.value = await loadYearHistory();
-    yearStatus.value = 'idle';
-  } catch (cause) {
-    console.error('Could not load a year of history:', cause);
-    yearStatus.value = 'error';
-  }
-}
-
-const yearSeries = computed(() => (yearSnapshots.value ? computeYearTotalsSeries(yearSnapshots.value, props.players) : null));
-const lineSeries = computed<any>(() => (lineWindow.value === 'year' ? yearSeries.value : props.gains.totalsSeries));
-const lineStatus = computed(() => (lineWindow.value === 'year' && !yearSeries.value ? yearStatus.value : 'idle'));
+// The page's own snapshots only reach back about a month, so Year needs the
+// separately loaded daily year history (useYearHistory) — until it arrives
+// the year series would just repeat the month's, so show a status instead.
+const { yearSnapshots, status: yearStatus, ensureYearHistory, retryYearHistory } = useYearHistory();
+const lineStatus = computed(() => (lineWindow.value === 'year' && yearSnapshots.value === null ? yearStatus.value : 'idle'));
 
 const PERIOD_LABEL: Record<GainsPeriod, string> = { day: 'today', week: 'this week', month: 'this month', year: 'this year' };
 
@@ -51,12 +36,16 @@ const PERIOD_LABEL: Record<GainsPeriod, string> = { day: 'today', week: 'this we
 // animateLines, but simpler here since Standings' line view has no
 // Day/Week tabs of its own (just Month/Year — see lineWindow below).
 const animateLines = ref(false);
+// Likewise the grid's odometers roll up from 0 only when the grid view is newly
+// switched in (from the line view) — not on first load or a plain re-render.
+const animateGrid = ref(false);
 let previousView: GainsView | null = null;
 let previousWindow: LineWindow | null = null;
 watch(
   [view, lineWindow],
   ([nextView, nextWindow]) => {
     animateLines.value = nextView === 'line' && (previousView !== 'line' || previousWindow !== nextWindow);
+    animateGrid.value = nextView === 'grid' && previousView !== null && previousView !== 'grid';
     previousView = nextView;
     previousWindow = nextWindow;
   },
@@ -66,18 +55,9 @@ watch(
 watch(
   [view, lineWindow],
   ([nextView, nextWindow]) => {
-    if (nextView === 'line' && nextWindow === 'year' && yearSnapshots.value === null && yearStatus.value !== 'loading') void loadYear();
+    if (nextView === 'line' && nextWindow === 'year') void ensureYearHistory();
   },
   { immediate: true },
-);
-
-// A refresh moved the numbers: quietly re-pull the year too, once it has
-// been loaded, so the graph's right-hand end doesn't go stale.
-watch(
-  () => props.players,
-  () => {
-    if (yearSnapshots.value !== null) void loadYear();
-  },
 );
 
 const { prefs, savePref } = usePrefs();
@@ -166,11 +146,11 @@ function questTooltip(row: any) {
     <p v-if="view === 'line' && lineStatus === 'loading'" class="chart-empty">Loading a year of history…</p>
     <p v-else-if="view === 'line' && lineStatus === 'error'" class="chart-empty">
       Couldn't load the year of history.
-      <button type="button" class="gains-view-toggle" @click="loadYear">Retry</button>
+      <button type="button" class="gains-view-toggle" @click="retryYearHistory">Retry</button>
     </p>
     <MetricLineCharts
       v-else-if="view === 'line'"
-      :series="lineSeries"
+      :series="gains.totalsSeries"
       :period="lineWindow"
       :signed="false"
       :animate="animateLines"
@@ -196,7 +176,7 @@ function questTooltip(row: any) {
               <span>{{ row.player.name }}</span>
             </span>
             <span class="lb-value">
-              <OdometerValue :value="row.player.total?.level ?? 0" :format="formatNumber" />
+              <OdometerValue :value="row.player.total?.level ?? 0" :format="formatNumber" :from-zero="animateGrid" />
               <span v-if="(levelGains[row.player.slug] ?? 0) > 0" class="chip-up lb-gain">
                 <span>+{{ formatNumber(levelGains[row.player.slug]) }}</span>
                 <span class="visually-hidden">levels gained {{ periodLabel }}</span>
@@ -231,7 +211,7 @@ function questTooltip(row: any) {
               <span>{{ row.player.name }}</span>
             </span>
             <span class="lb-value">
-              <OdometerValue :value="row.player.total?.xp ?? 0" :format="formatCompact" />
+              <OdometerValue :value="row.player.total?.xp ?? 0" :format="formatCompact" :from-zero="animateGrid" />
               <span v-if="(xpGains[row.player.slug] ?? 0) > 0" class="chip-up lb-gain">
                 <span>+{{ formatCompact(xpGains[row.player.slug]) }}</span>
                 <span class="visually-hidden">xp gained {{ periodLabel }}</span>
@@ -266,7 +246,7 @@ function questTooltip(row: any) {
               <span>{{ row.player.name }}</span>
             </span>
             <span class="lb-value">
-              <OdometerValue v-if="Number.isFinite(row.player.questPoints)" :value="row.player.questPoints" :format="formatNumber" />
+              <OdometerValue v-if="Number.isFinite(row.player.questPoints)" :value="row.player.questPoints" :format="formatNumber" :from-zero="animateGrid" />
               <span v-else>—</span>
               <span class="lb-value-icon">
                 <img :src="QUEST_POINTS_ICON" alt="" width="15" height="15" decoding="async" />

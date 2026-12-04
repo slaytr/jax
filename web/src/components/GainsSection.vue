@@ -8,6 +8,7 @@ import MetricLineCharts from '@/components/charts/MetricLineCharts.vue';
 import PeriodToggle from '@/components/PeriodToggle.vue';
 import ViewToggle from '@/components/ViewToggle.vue';
 import { usePrefs } from '@/composables/usePrefs';
+import { useYearHistory } from '@/composables/useYearHistory';
 
 const props = defineProps<{ gains: AllGains; players: any[]; snapshots: any[] }>();
 
@@ -37,7 +38,10 @@ const dayButtons = computed(() => {
   return buttons;
 });
 
-const dayGains = computed(() => (dayOffset.value > 0 ? computeAllGains(props.snapshots, props.players, dayOffset.value) : props.gains));
+const { yearSnapshots } = useYearHistory();
+const dayGains = computed(() =>
+  dayOffset.value > 0 ? computeAllGains(props.snapshots, props.players, dayOffset.value, yearSnapshots.value) : props.gains,
+);
 
 const { prefs, savePref } = usePrefs();
 const selectedPlayer = ref<string | null>(
